@@ -11,7 +11,7 @@
     <label for="nameInput" class="form-label">Game name</label>
     <input type="text" class="form-control" id="nameInput"
     aria-describedby="nameHelp" name="name" ngModel #name="ngModel" required
-    minlength="3" pattern="" == regular expession pattern /> #name="ngModel"
+    minlength="3" pattern="" /><!-- pattern="" == regular expession pattern --> #name="ngModel"
     ريفرنس ع الانبوت يخليني امسكه واشوف التفاصيل والايرور جواه
     <!--ngModel نعرفها للانبوت عشان تعمل binding بينها وبين الفورم تبعتلها الداتا وترد اذا كانت صح ولا غلط-->
     <label for="exampleInputEmail1" class="form-label">Email address</label>
@@ -96,7 +96,7 @@
   <button
     type="submit"
     class="btn btn-primary"
-    [disabled]="gameForm.invalid or !gameForm.valid"
+    [disabled]="gameForm.invalid || !gameForm.valid"
   >
     لو الفورم فاليد وكاتب الانبوت صح شغل الزرار Submit
   </button>

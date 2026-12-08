@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
 import {
+  AbstractControl,
   FormArray,
   FormBuilder,
   FormControl,
   FormGroup,
+  ValidationErrors,
   Validators,
 } from '@angular/forms';
 
@@ -15,7 +17,6 @@ import {
 
 export class MaxFormsRactiveComponent {
   gameForm: FormGroup;   //نعرف ريفرنس للفورم نربطها بالاتشتيمال ب property binding
-  signupForm: any;
 
   constructor(private FormBuilder: FormBuilder) {
     //2- Reactive Forms
@@ -36,7 +37,7 @@ export class MaxFormsRactiveComponent {
     //طريقة 2  FormBuilder
     this.gameForm = this.FormBuilder.group({ //طريقة تانية بدل ما اعرف كل انبوت =formControl اعرف الفورم كلها ب this.FormBuilder.group
       //نعرف كل كنترول فيها في ارراي
-      name: ['Hulk', [Validators.required, Validators.minLength(3)]],
+      name: ['Hulk', [Validators.required, Validators.minLength(3), this.forbiddenNames.bind(this)]], //bind(this) عشان الفانكشن تعرف توصل ل forbiddenUsernames
       description: [
         '',
         [
@@ -46,6 +47,7 @@ export class MaxFormsRactiveComponent {
         ],
       ],
       price: ['', Validators.required],
+      hobbies: this.FormBuilder.array([]), //الفورم ارراي لازم تتعرف جوا الفورم نفسها عشان formArrayName يلاقيها
     });
   }
 
@@ -55,15 +57,17 @@ export class MaxFormsRactiveComponent {
 
   //from array نضيف اكتر من برودكت اسم وكمية
   //كل ما ندوس علي الزرار يظهر انبوت اكتب في عنصر جديد
-  hobbies!: new FormArray([]),
+  get hobbyControls() { //بترجع الكنترولس اللي جوا الارراي عشان نلف عليها ب ngFor
+    return (<FormArray>this.gameForm.get('hobbies')).controls;
+  }
   onAddHobby() {
     const control = new FormControl(null, Validators.required);
-    (<FormArray>this.signupForm.get('hobbies')).push(control);
+    (<FormArray>this.gameForm.get('hobbies')).push(control);
   }
 
   //215 Custom Validators بعمل كاستوم يطلع ايرور لو استخدمت اسماء معينة الاسماء دي ممنوعة
     forbiddenUsernames = ['Chris', 'Anna'];
-  forbiddenNames(control: FormControl): { [s: string]: boolean } {
+  forbiddenNames(control: AbstractControl): ValidationErrors | null { //بترجع null لو مفيش ايرور
     if (this.forbiddenUsernames.indexOf(control.value) !== -1) {
       return { nameIsForbidden: true };
     }

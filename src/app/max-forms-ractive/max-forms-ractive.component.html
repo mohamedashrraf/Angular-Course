@@ -15,7 +15,7 @@
       id="nameHelp"
       class="form-text text-danger"
       *ngIf="
-        gameForm.['name'].touched && gameForm.controls['name'].invalid
+        gameForm.controls['name'].touched && gameForm.controls['name'].invalid
       "
     >
       عشان نوصل للكنترول بدل ما نحط ال name بنحط gameForm.controls['name']
@@ -99,7 +99,7 @@
   </div>
 
   <!-- 215 Custom Validators -->
-  <span *ngIf="signupForm.get('userData.username').errors['nameIsForbidden']"
+  <span *ngIf="gameForm.get('name')?.errors?.['nameIsForbidden']"
     >This name is invalid!</span
   >
 </form>

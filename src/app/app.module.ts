@@ -11,7 +11,7 @@ import { CurrencyPipe } from './Pipes/currency.pipe';
 import { BetterDirectiveDirective } from './Directives/better-directive.directive';
 import { NgIfDirective } from './Directives/ng-if.directive';
 import { MaxComponent } from './max/max.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FilterPipe } from './Pipes/filter.pipe';
 import { MaxHttpComponent } from './max-http/max-http.component';
 import { HttpClientModule } from '@angular/common/http';
@@ -41,6 +41,7 @@ import { MaxFormsRactiveComponent } from './max-forms-ractive/max-forms-ractive.
     BrowserModule,
     AppRoutingModule,
     FormsModule,
+    ReactiveFormsModule,
     HttpClientModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: !isDevMode(),

@@ -48,22 +48,23 @@ export class MaxFormsTempComponent {
 
   //202
   //  1- setValue
-    genders = ['male', 'female'];
-    this.signupForm.setValue({ //لو عايز احط قيم ياخدها لما ادوس علي زرار بحدد القيمة اللي عايز اغيرها اكتب قيمتها واللي عايز اخليها زي ماهيا اسيبها فاضية
-      userData: {
-        username: suggestedName,
-        email: ''
-      },
+  //لازم اسماء الكنترولس هنا تكون نفس ال name بتاع كل انبوت في الاتشتيمال
+  suggestWithSetValue(suggestedName: string) {
+    this.gamee.setValue({ //لو عايز احط قيم ياخدها لما ادوس علي زرار بحدد القيمة اللي عايز اغيرها اكتب قيمتها واللي عايز اخليها زي ماهيا اسيبها فاضية
+      name: suggestedName,
+      email: '',
+      description: '',
+      price: '',
       secret: 'pet', //قيم السلكت او الراديو buttons لازم طبعا تكون من القيم اللي انا حاطتهاله في الاول
-      questionAnswer: '',
       gender: 'male'
     });
+  }
 // 2- patchValue
-    this.signupForm.form.patchValue({ //احسن من ال setValue عشان بديله القيمة اللي عايز اغيرها بس واللي عايز اسيبها زي ماهيا مش بكتبها بياخدها من .form
-      userData: {
-        username: suggestedName
-      }
+  suggestWithPatchValue(suggestedName: string) {
+    this.gamee.form.patchValue({ //احسن من ال setValue عشان بديله القيمة اللي عايز اغيرها بس واللي عايز اسيبها زي ماهيا مش بكتبها بياخدها من .form
+      name: suggestedName
     });
+  }
 
     //203
   user = { //نعرف اوبجكت عشان نساوي بيه قيم الفورم عشان نعرضها
@@ -76,14 +77,14 @@ export class MaxFormsTempComponent {
   submitted = false;
   onSubmit() {
     this.submitted = true;
-    this.user.username = this.signupForm.value.userData.username;
-    this.user.email = this.signupForm.value.userData.email;
-    this.user.secretQuestion = this.signupForm.value.secret;
-    this.user.answer = this.signupForm.value.questionAnswer;
-    this.user.gender = this.signupForm.value.gender;
+    this.user.username = this.gamee.value.name;
+    this.user.email = this.gamee.value.email;
+    this.user.secretQuestion = this.gamee.value.secret;
+    this.user.answer = this.answer;
+    this.user.gender = this.gamee.value.gender;
 
   //204
-    this.signupForm.reset(); //ممكن نعمل ريسيت للفاليو اللي ضفناها في ال setValue
-}
+    this.gamee.reset(); //ممكن نعمل ريسيت للفاليو اللي ضفناها في ال setValue
+  }
 
 }
